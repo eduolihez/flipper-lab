@@ -1,4 +1,4 @@
-REM recon_whoami: abre una consola y muestra quién y dónde eres (usuario, equipo, SO)
+REM recon_whoami: abre una consola y muestra quien y donde eres (usuario, equipo, SO)
 REM Solo lectura en pantalla, nada de red ni ficheros. Solo ASCII. Layout es-ES.
 DEFAULT_DELAY 200
 GUI r
