@@ -9,3 +9,6 @@ Laboratorio personal con un Flipper Zero de serie (sin módulos). Objetivo: apre
 - `badbt/`: los mismos payloads, por Bluetooth (BadKB), sin módulo.
 
 Los binarios, backups y capturas no se versionan (ver `.gitignore`).
+
+## Licencia
+MIT (ver `LICENSE`). El uso de lo que hay aquí es responsabilidad de quien lo use: lee `SCOPE.md` y `LEGAL.md` antes.
