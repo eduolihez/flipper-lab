@@ -1,21 +1,24 @@
-# BadUSB — payloads propios
+# BadUSB: payloads propios
 
-Para la VM de laboratorio (snapshot, sin datos reales, Defender activo). Todos:
-- Solo ASCII, sin acentos ni símbolos raros (evita roturas de layout).
-- Layout `es-ES` elegido en la app antes de ejecutar.
-- Solo muestran información en pantalla: nada de red, nada de ficheros, nada que borre o modifique el sistema.
-- Pensados para generar telemetría y ver qué detecta Defender, no para causar daño.
+Para la VM de laboratorio (snapshot, sin datos reales, Defender activo). En la SD van en `/ext/badusb/lab/` y son exactamente estos ficheros.
+
+Reglas que cumplen todos:
+- Solo ASCII y sin teclas muertas del teclado español (`^`, `` ` ``, `´`, `¨`, `~`). Con el layout es-ES se combinan con la letra siguiente y el comando sale roto.
+- Layout `es-ES`, ya guardado en `/ext/badusb/.badusb.settings`.
+- Solo enseñan información en pantalla. No usan la red, no crean ficheros, no tocan el sistema y no sacan credenciales. Por eso `Show_WiFi_Passwords` se quedó archivado aunque solo muestre en pantalla: enseña contraseñas.
+- Sirven para generar telemetría y ver qué detecta Defender.
 
 | Fichero | Qué hace |
 |---|---|
 | `hello_lab.txt` | Prueba de teclado: escribe una frase y pulsa Enter. |
 | `recon_whoami.txt` | Abre `cmd` y muestra usuario, equipo y SO (`whoami /all`, `systeminfo`). |
 | `recon_defender_status.txt` | Abre PowerShell y consulta el estado de Defender (`Get-MpComputerStatus`). |
+| `recon_usb_devices.txt` | Abre PowerShell y lista los USB conectados. El Flipper sale como teclado. Adaptado de Get-Connected-USBs (atomiczsec) para que no guarde nada en disco. |
 
 ## Uso
 1. Snapshot de la VM.
-2. En la app Bad USB del Flipper: layout `es-ES`, target `USB`.
-3. Anota en `docs/sd-orden.md` o en una nota aparte: payload, si Defender avisó, qué alerta salió.
+2. Flipper: Bad USB, eliges el `.txt` de `lab/`, Config, Connection `USB`.
+3. Apunta el payload, si Defender avisó y qué alerta salió.
 
-## BadBT (mismo payload, por Bluetooth)
-En Unleashed, la misma app admite target `Bluetooth` (BadKB/BLE) en vez de `USB`: empareja el Flipper como teclado Bluetooth con la VM y ejecuta el mismo `.txt`, sin cambiar nada del script. Sirve para comparar si las reglas de detección que disparan por USB (dispositivo HID nuevo) también disparan al llegar por BLE. Ver `../badbt/README.md`.
+## Por Bluetooth
+Mismo script, con Connection `BLE`. Lo tienes en `../badbt/README.md`.

@@ -1,17 +1,23 @@
-# BadBT — mismos payloads, por Bluetooth
+# BadBT: los mismos payloads, por Bluetooth
 
-No hay scripts propios aquí: se reutilizan los de `../badusb/` (son DuckyScript normal, el protocolo de transporte no cambia la sintaxis).
+No hay scripts aparte. Se usan los de `../badusb/`: el DuckyScript es el mismo vaya por cable o por Bluetooth.
 
-## Diferencia con BadUSB
-- En la app Bad USB/Bad KB de Unleashed, target `Bluetooth` en vez de `USB`.
-- El Flipper se empareja como teclado Bluetooth con la VM (hay que emparejarlo primero en Windows, como cualquier teclado BT).
-- No necesita el cable conectado al PC: esto es lo que lo hace interesante para el laboratorio — mide si las detecciones basadas en "nuevo dispositivo HID por USB" se saltan cuando el teclado llega por BLE.
+## Cómo funciona en la 098
+- En Unleashed `unlshd-098` es la misma app Bad USB. En Config, Connection pasa de `USB` a `BLE`.
+- Los ajustes viven en `/ext/badusb/.badusb.settings` y la app no lee ningún otro fichero. Los `.badkb.settings`, `badkb/` y `badbt/` que había en la SD eran de otro firmware y hacían pasar el Flipper por un `JBL_4582` o un `Control Opiron`. Están archivados.
+- El nombre Bluetooth es `FlipperLab` (Config, Set Device Name). Si lo dejas vacío, el firmware pone `BadUSB <nombre del Flipper>`.
+- La MAC, por defecto, sale de la del propio Flipper. Si hace falta otra, tienes Randomize MAC Address o Set MAC Address en Config.
+- El emparejamiento va con `PIN Y/N` (en el fichero, `ble_pairing: 2`). La VM y el Flipper enseñan el mismo PIN y hay que aceptarlo en los dos lados. Persist Pairing está activado, así que lo recuerda hasta que pulses Remove BLE Pairing.
+
+## Para qué sirve en el lab
+No necesita cable. Con esto ves si las detecciones que saltan con un «dispositivo HID nuevo por USB» también saltan cuando el teclado llega por Bluetooth.
 
 ## Uso
 1. Snapshot de la VM, Defender activo.
-2. Empareja el Flipper por Bluetooth con la VM (ajustes → Bluetooth → añadir dispositivo).
-3. App Bad USB/Bad KB → target `Bluetooth` → elige el mismo `.txt` de `badusb/` (p. ej. `recon_whoami.txt`).
-4. Anota: si emparejó sin pedir confirmación visible, si Defender avisó igual que por USB, y qué alerta salió.
+2. Flipper: Bad USB, eliges el `.txt` de `lab/`, Config, Connection `BLE`.
+3. En la VM: Configuración, Bluetooth, Agregar dispositivo, `FlipperLab`. Comprueba que el PIN coincide y acepta en los dos.
+4. Lanza el script y apunta si pidió confirmación, si Defender avisó igual que por USB y qué alerta salió.
+5. Al acabar: Remove BLE Pairing en el Flipper y quita el dispositivo en Windows.
 
 ## Nota
-Esto no necesita módulo: el Flipper de serie trae Bluetooth integrado. Solo hace falta el firmware Unleashed, que ya tienes.
+No hace falta ningún módulo: el Flipper de serie ya trae Bluetooth.

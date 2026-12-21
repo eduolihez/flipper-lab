@@ -1,0 +1,11 @@
+REM recon_usb_devices: abre PowerShell y lista los USB conectados (el Flipper sale como teclado HID)
+REM Solo lectura en pantalla, nada de red ni ficheros. Solo ASCII. Layout es-ES.
+REM Basado en Get-Connected-USBs (atomiczsec), sin Out-File y sin el simbolo de potencia (tecla muerta en es-ES).
+DEFAULT_DELAY 200
+GUI r
+DELAY 400
+STRING powershell
+ENTER
+DELAY 1500
+STRING Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -like 'USB*' } | Format-Table Class, FriendlyName, Status -AutoSize
+ENTER
