@@ -1,0 +1,12 @@
+﻿# Capturas y datos personales: nunca al repo
+backup/
+firmware/
+recursos/
+*.sub
+*.nfc
+*.rfid
+*.ibtn
+*.tgz
+*.zip
+*.anon-mapa.json
+.env*

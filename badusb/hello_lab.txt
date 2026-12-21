@@ -1,0 +1,5 @@
+REM hello_lab: payload propio e inofensivo para probar teclado es-ES en la VM del laboratorio
+DEFAULT_DELAY 200
+DELAY 1500
+STRING Hola desde el laboratorio: prueba de teclado es-ES. ? ? ? ?
+ENTER
