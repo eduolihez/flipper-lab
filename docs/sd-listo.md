@@ -1,9 +1,10 @@
-# SD lista para volver al Flipper (2026-12-21)
+# SD lista, de vuelta en el Flipper (2026-12-21 a 2026-12-22)
 
-Firmware: Unleashed `unlshd-098` (API 88.39). Todo lo de abajo está hecho en una copia en el PC. La SD física sigue igual que estaba.
+Firmware: Unleashed `unlshd-098` (API 88.39).
 
-- Copia de trabajo, ya preparada: `E:\Backups\flipper-sd-listo\` (25.567 ficheros, 1.290 MB).
-- Backup de la SD tal cual estaba, sin tocar: `E:\Backups\flipper-sd-2026-12-21\` (25.564 ficheros, 1.353.091.693 bytes).
+- Copia de trabajo: `E:\Backups\flipper-sd-listo\` (25.567 ficheros, 1.290 MB).
+- Backup de la SD tal cual estaba antes de tocar nada: `E:\Backups\flipper-sd-2026-12-21\` (25.564 ficheros, 1.353.091.693 bytes).
+- SD física: formateada desde el propio Flipper (Settings, Storage, Format SD) y con la copia ya volcada, sin `_archivo/`.
 
 ## Qué cambia respecto a la SD
 
@@ -20,10 +21,7 @@ Firmware: Unleashed `unlshd-098` (API 88.39). Todo lo de abajo está hecho en un
 - `favorites.txt` está vacío. NFC no tiene diccionario de usuario. `sam.txt` y `.blackjack.settings` son de apps y no hacen nada raro.
 - Sub-GHz: con `dangerous_settings: false`, la 098 solo transmite en 300-350, 387-467,75 y 779-928 MHz. Ese es el rango del chip y del firmware, no el legal. En España, la banda de uso libre de los mandos de 433 MHz es 433,05-434,79 MHz y hay otra en 868 MHz ([informe de vigilancia de telemandos 2024 del Ministerio](https://avance.digital.gob.es/equipos-telecomunicacion/Documents/Informe-Campana-Vigilancia-Telemandos-2024.pdf)). Las condiciones exactas están en el CNAF (notas UN-30 y UN-39). Que el firmware deje transmitir en 315 MHz no quiere decir que aquí se pueda.
 
-## Pendiente antes de tocar la SD
-`chkdsk D:` en solo lectura encontró daños en los directorios de la SD: 988 avisos. Se concentran en `_archivo/2026-12-21/infrared/_Converted_` (356), `_archivo/2026-12-21/subghz/TouchTunes` (282), `_archivo/2026-12-21/subghz/Gates` (53), `update/scripts` (24) y varias animaciones de `asset_packs`. Al hacer el backup, todos los ficheros se leyeron bien.
+## El problema que hubo y cómo se resolvió
+Antes de tocar nada, `chkdsk D:` en solo lectura encontró 988 avisos de directorios dañados, casi todos dentro de `_archivo/2026-12-21/` (`infrared/_Converted_` 356, `subghz/TouchTunes` 282, `subghz/Gates` 53) y en `update/scripts` (24). Al hacer el backup todos los ficheros se leyeron bien, pero copiar encima de un sistema de archivos dañado no era buena idea.
 
-Por eso no conviene copiar encima. El plan para volcarla:
-1. Formatear la SD desde el Flipper (Settings, Storage, Format SD).
-2. Copiar `E:\Backups\flipper-sd-listo\` a la SD, sin `_archivo/` (16.592 ficheros, 216 MB, el 65 % de todos). El archivo se queda en el PC, en la copia de trabajo y en el backup.
-3. Pasar `chkdsk` en solo lectura otra vez y comparar recuento y bytes con la copia.
+Por eso se formateó la SD desde el Flipper (no desde el PC) y se volcó la copia limpia sin `_archivo/`: queda en el PC, en la copia de trabajo y en el backup, y así la SD lleva solo los 8.975 ficheros activos en vez de los 25.567 totales. Tras el volcado, origen y destino coinciden en número de ficheros, y `chkdsk D:` ya no encuentra ningún error.
