@@ -1,0 +1,10 @@
+REM recon_whoami: abre una consola y muestra quién y dónde eres (usuario, equipo, SO)
+REM Solo lectura en pantalla, nada de red ni ficheros. Solo ASCII. Layout es-ES.
+DEFAULT_DELAY 200
+GUI r
+DELAY 400
+STRING cmd
+ENTER
+DELAY 800
+STRING whoami /all & echo. & systeminfo | findstr /B /C:"Nombre de host" /C:"Host Name" /C:"Nombre del sistema operativo" /C:"OS Name"
+ENTER

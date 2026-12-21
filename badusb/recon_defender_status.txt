@@ -1,0 +1,8 @@
+REM recon_defender_status: mira si Defender esta activo y cuando se actualizo por ultima vez
+REM Util para el laboratorio: confirma que la VM esta protegida antes de probar algo mas fuerte
+REM Solo lectura, nada de red ni ficheros. Solo ASCII. Layout es-ES.
+DEFAULT_DELAY 200
+GUI r
+DELAY 400
+STRING powershell -NoExit -Command "Get-MpComputerStatus | Select AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated"
+ENTER
