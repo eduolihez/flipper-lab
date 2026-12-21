@@ -13,7 +13,7 @@ Firmware: Unleashed `unlshd-098` (API 88.39). Todo lo de abajo está hecho en un
 | `badusb/` de terceros | Los 118 payloads de `Windows`, `Linux`, `Android`, `OSX`, `iOS` e `iPhone_Badusb` pasan a `_archivo/2026-12-21/badusb/`. La revisión está en `payloads-revision.md`. |
 | `badusb/examples/` y `badusb/assets/` | Se quedan. Son los 8 ejemplos oficiales del firmware y los layouts. |
 | Bluetooth | `.badusb.settings` con `ble_name: FlipperLab`. Archivados `.badkb.settings`, `.badusb1.settings`, `.badusb.settings.bak`, `badkb/` y `badbt/`: eran de otro firmware, la 098 no los lee y hacían pasar el Flipper por `JBL_4582` o `Control Opiron` con el VID USB de Logitech (046D). |
-| Sub-GHz | Archivado `subghz/assets/extend_range.txt` (`ignore_default_tx_region: true`). La 098 no lo lee: ningún fichero de su código lo nombra. El rango lo decide `dangerous_settings`, que sigue en `false`. Es limpieza y no cambia nada. |
+| Sub-GHz | Sin cambios. `subghz/assets/extend_range.txt` se queda como decidí (`ignore_default_tx_region: true`), aunque la 098 no lo lee: ningún fichero de su código lo nombra. El rango lo decide `dangerous_settings`, que sigue en `false`. |
 
 ## Comprobado
 - Apps: las 112 `.fap` son compatibles con la API 88.39 (leída la sección `.fapmeta` de cada una).
@@ -25,5 +25,5 @@ Firmware: Unleashed `unlshd-098` (API 88.39). Todo lo de abajo está hecho en un
 
 Por eso no conviene copiar encima. El plan para volcarla:
 1. Formatear la SD desde el Flipper (Settings, Storage, Format SD).
-2. Copiar `E:\Backups\flipper-sd-listo\` a la SD, sin `_archivo/` (16.593 ficheros, 216 MB, el 65 % de todos). El archivo se queda en el PC, en la copia de trabajo y en el backup.
+2. Copiar `E:\Backups\flipper-sd-listo\` a la SD, sin `_archivo/` (16.592 ficheros, 216 MB, el 65 % de todos). El archivo se queda en el PC, en la copia de trabajo y en el backup.
 3. Pasar `chkdsk` en solo lectura otra vez y comparar recuento y bytes con la copia.
